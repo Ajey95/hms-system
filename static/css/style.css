@@ -1,0 +1,187 @@
+/* --- Color Variables & Theme Setup --- */
+:root {
+    /* Custom Medical Color Palette */
+    --primary-color: #2A9D8F;       /* Teal - represents health/healing */
+    --primary-dark: #21867a;        /* Darker Teal for hover states */
+    --secondary-color: #264653;     /* Dark Slate - for headers/nav */
+    --accent-color: #E9C46A;        /* Warm Yellow - for highlights */
+    --light-bg: #f4f7f6;            /* Very light grey-green for background */
+    --text-dark: #2c3e50;
+    --text-muted: #6c757d;
+    --danger-color: #e76f51;        /* Burnt Orange - for alerts/delete */
+    
+    /* Spacing & Borders */
+    --card-radius: 12px;
+    --btn-radius: 6px;
+    --transition-speed: 0.3s;
+}
+
+/* --- Global Styles --- */
+body {
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    background-color: var(--secondary-color) !important; /* Overrides Bootstrap bg-primary */
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.nav-link:hover {
+    opacity: 1;
+    color: var(--accent-color) !important;
+}
+
+/* --- Cards (Dashboard & Search Results) --- */
+.card {
+    border: none;
+    border-radius: var(--card-radius);
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    overflow: hidden; /* Keeps images/headers inside radius */
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+    color: var(--secondary-color);
+}
+
+/* Specific class for interactive cards (like in search results) */
+.hover-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    border: 1px solid var(--primary-color);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: var(--btn-radius);
+    padding: 0.5rem 1.5rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-success {
+    background-color: #2eb886; /* Softer green */
+    border: none;
+}
+
+/* --- Badges & Pills --- */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 0.5em 0.8em;
+}
+
+.bg-info {
+    background-color: #e0f2f1 !important; /* Very light teal */
+    color: #00695c !important; /* Dark teal text */
+    border: 1px solid #b2dfdb;
+}
+
+/* --- Forms (Login/Register/Booking) --- */
+.form-control, .form-select {
+    border-radius: var(--btn-radius);
+    border: 1px solid #ced4da;
+    padding: 0.6rem 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(42, 157, 143, 0.25); /* Primary color glow */
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+/* --- Alerts (Flash Messages) --- */
+.alert {
+    border-radius: var(--btn-radius);
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-left: 5px solid #0f5132;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    border-left: 5px solid #842029;
+}
+
+/* --- Custom Utilities --- */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+/* Login/Register Card Specifics */
+.auth-container {
+    max-width: 450px;
+    margin: 4rem auto;
+}
+
+/* Footer (if you add one later) */
+footer {
+    margin-top: auto;
+    background-color: white;
+    padding: 1.5rem 0;
+    text-align: center;
+    border-top: 1px solid #eaeaea;
+    color: var(--text-muted);
+}

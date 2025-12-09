@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Doctor's Schedule</h2>
+<div class="list-group mt-3">
+    {% for appt in appointments %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <h5>{{ appt.patient.name }}</h5>
+            <small>{{ appt.date.strftime('%Y-%m-%d %H:%M') }}</small>
+            <span class="badge bg-{{ 'success' if appt.status == 'Completed' else 'warning' }}">{{ appt.status }}</span>
+        </div>
+        {% if appt.status != 'Completed' %}
+        <a href="{{ url_for('complete_appointment', apt_id=appt.id) }}" class="btn btn-sm btn-outline-primary">Open Record</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No appointments assigned.</p>
+    {% endfor %}
+</div>
+{% endblock %}

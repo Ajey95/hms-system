@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My Appointments</h2>
+    <a href="{{ url_for('book_appointment') }}" class="btn btn-primary">+ Book New</a>
+</div>
+<div class="list-group">
+    {% for appt in appointments %}
+    <div class="list-group-item">
+        <div class="d-flex justify-content-between">
+            <h5 class="mb-1">Dr. {{ appt.doctor.name }} <small class="text-muted">({{ appt.doctor.specialization }})</small></h5>
+            <span class="badge bg-{{ 'success' if appt.status == 'Completed' else 'secondary' }}">{{ appt.status }}</span>
+        </div>
+        <p class="mb-1">Date: {{ appt.date.strftime('%Y-%m-%d %H:%M') }}</p>
+        {% if appt.treatment %}
+        <div class="mt-2 p-2 bg-light border rounded small">
+            <strong>Dx:</strong> {{ appt.treatment.diagnosis }}<br>
+            <strong>Rx:</strong> {{ appt.treatment.prescription }}
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No history found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

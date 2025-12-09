@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Admin Portal</h2>
+<div class="row text-center mb-4">
+    <div class="col-md-4"><div class="card p-3 bg-primary text-white"><h3>{{ d_count }}</h3> Doctors</div></div>
+    <div class="col-md-4"><div class="card p-3 bg-success text-white"><h3>{{ p_count }}</h3> Patients</div></div>
+    <div class="col-md-4"><div class="card p-3 bg-warning text-dark"><h3>{{ a_count }}</h3> Appointments</div></div>
+</div>
+
+<div class="card p-4">
+    <h4>Search Database</h4>
+    <form action="{{ url_for('search') }}" method="GET" class="d-flex gap-2">
+    <input type="text" name="query" class="form-control" placeholder="Search for Patients, Doctors, or Specialties..." required>
+    <button type="submit" class="btn btn-dark px-4">Search</button>
+    </form>
+</div>
+{% endblock %}

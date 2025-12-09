@@ -1,0 +1,44 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary mb-3">&larr; Back to Dashboard</a>
+    
+    <h3>Search Results for: "<span class="text-primary">{{ query }}</span>"</h3>
+    <p class="text-muted">{{ results|length }} matches found.</p>
+
+    <div class="row g-3">
+        {% for item, type in results %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm hover-effect">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="card-title fw-bold">{{ item.name }}</h5>
+                        {% if type == 'doctor' %}
+                            <span class="badge bg-info text-dark">Doctor</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Patient</span>
+                        {% endif %}
+                    </div>
+
+                    {% if type == 'doctor' %}
+                        <h6 class="card-subtitle mb-2 text-muted small">ID: DOC-{{ item.id }}</h6>
+                        <p class="card-text text-success"><i class="bi bi-stethoscope"></i> {{ item.specialization }}</p>
+                        <a href="{{ url_for('view_doctor', doc_id=item.id) }}" class="btn btn-primary btn-sm w-100 mt-2">View Doctor Profile</a>
+                    {% else %}
+                        <h6 class="card-subtitle mb-2 text-muted small">ID: PAT-{{ item.id }}</h6>
+                        <p class="card-text"><i class="bi bi-person"></i> Medical History Avail.</p>
+                        <a href="{{ url_for('view_patient', pat_id=item.id) }}" class="btn btn-outline-primary btn-sm w-100 mt-2">View Patient Records</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <h4 class="text-muted">No matching records found.</h4>
+            <p>Try searching by name, ID, or specialization.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
